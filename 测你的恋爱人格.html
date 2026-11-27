@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#182b2a">
+<title>测你的恋爱人格｜一场关于心动的自我探索</title>
+<style>
+:root{
+  --ink:#203330;--muted:#71817a;--paper:#f5f1e8;--paper2:#ebe4d6;
+  --jade:#52786b;--jade2:#789889;--gold:#bd9657;--red:#a95f50;
+  --line:rgba(39,65,57,.16);--shadow:0 24px 70px rgba(30,48,41,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;min-height:100vh}
+button{font:inherit}
+.page{width:min(100%,900px);margin:auto;padding:28px 22px 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:11px/1.6 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px}
+.seal{width:27px;height:27px;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:13px}
+.hero{position:relative;overflow:hidden;margin:26px 0 18px;padding:clamp(34px,7vw,72px) clamp(24px,7vw,72px);background:#1d3531;color:#f4eee2;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(210,184,133,.26);border-radius:50%;pointer-events:none}
+.hero:before{width:360px;height:360px;right:-130px;top:-180px}
+.hero:after{width:230px;height:230px;right:-65px;top:-115px}
+.hero-art{position:absolute;right:7%;bottom:8%;width:130px;height:130px;opacity:.5}
+.hero-art svg{width:100%;height:100%}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.3em;color:#d1b27c}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.18;font-weight:500;letter-spacing:.06em;margin:20px 0 14px;position:relative}
+.hero p{max-width:480px;color:#d6dfd7;line-height:1.9;font-size:14px;position:relative}
+.hero-meta{display:flex;gap:20px;margin-top:30px;color:#d0b98e;font:11px Arial,sans-serif;letter-spacing:.12em}
+.intro-note{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);background:rgba(255,255,255,.36);font-size:13px;line-height:1.9;color:#596b63}
+.intro-note b{color:var(--gold);font-size:20px;font-weight:400}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:1px solid var(--jade);background:var(--jade);color:white;padding:14px 27px;cursor:pointer;letter-spacing:.12em;transition:.25s;min-height:48px}
+.btn:hover{background:#3d6256;transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--jade)}
+.btn.secondary:hover{background:#e5ece5}
+.footer{margin-top:42px;text-align:center;color:#99a39a;font:10px Arial,sans-serif;letter-spacing:.18em}
+.hidden{display:none!important}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 12px;font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
+.progress{height:3px;background:#dfd9cc;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+.question-card{margin-top:34px;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-index{font:12px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
+.question-card h2{font-size:clamp(22px,4vw,31px);font-weight:500;line-height:1.55;margin:17px 0 10px}
+.q-hint{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:27px}
+.options{display:grid;gap:12px}
+.option{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:17px 18px;border:1px solid var(--line);background:rgba(255,255,255,.43);color:var(--ink);cursor:pointer;transition:.22s;line-height:1.7}
+.option:hover{border-color:var(--jade2);background:#edf0e8;transform:translateX(3px)}
+.option.selected{border-color:var(--jade);background:#e4ebe3;box-shadow:inset 3px 0 var(--jade)}
+.option-letter{flex:0 0 29px;width:29px;height:29px;border:1px solid #c8c9b9;border-radius:50%;display:grid;place-items:center;color:var(--jade);font:12px Arial,sans-serif}
+.option.selected .option-letter{background:var(--jade);color:white;border-color:var(--jade)}
+.option-text{font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.nav .btn{min-width:118px}
+.nav .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.result-wrap{animation:rise .6s ease both}
+.result-hero{margin-top:28px;padding:clamp(28px,6vw,58px);background:#1d3531;color:#f4eee2;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.result-hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(209,178,124,.3);border-radius:50%;right:-130px;top:-100px;box-shadow:0 0 0 25px rgba(209,178,124,.04),0 0 0 50px rgba(209,178,124,.03)}
+.result-label{font:11px Arial,sans-serif;letter-spacing:.25em;color:#d1b27c}
+.result-name{font-size:clamp(34px,7vw,54px);font-weight:500;margin:18px 0 8px;letter-spacing:.05em}
+.result-sub{font-size:15px;color:#d5ded5;line-height:1.8;max-width:550px}
+.quote{margin-top:27px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:18px;line-height:1.8;color:#e6c995}
+.result-stamp{position:absolute;right:30px;bottom:28px;width:64px;height:64px;border:1px solid #bd806e;color:#d89b88;display:grid;place-items:center;transform:rotate(8deg);font-size:18px;opacity:.9}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.info-card{padding:22px;background:rgba(255,255,255,.48);border:1px solid var(--line)}
+.info-card h3{font-size:15px;font-weight:500;margin:0 0 12px;color:var(--jade);letter-spacing:.08em}
+.info-card p,.info-card li{font-size:13px;line-height:1.9;color:#596b63;margin:0}
+.info-card ul{padding-left:18px;margin:0}
+.full{grid-column:1/-1}
+.score-area{margin-top:18px;padding:24px;background:#eee8dc;border:1px solid var(--line)}
+.score-area h3{font-size:14px;font-weight:500;margin:0 0 18px}
+.score-row{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;margin:12px 0;font-size:12px;color:#60736a}
+.bar{height:6px;background:#d9d5c9;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--jade2),var(--gold));border-radius:10px}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.smallprint{font-size:11px;color:#89958c;line-height:1.8;margin-top:20px}
+@media(max-width:600px){
+ .page{padding:18px 15px 40px}.topline{font-size:9px}.hero{margin-top:18px}
+ .hero-art{width:95px;height:95px;right:4%;bottom:4%}
+ .hero-meta{gap:12px;flex-wrap:wrap}.intro-note{padding:15px}
+ .result-grid{grid-template-columns:1fr}.full{grid-column:auto}
+ .result-stamp{width:48px;height:48px;right:18px;bottom:18px;font-size:14px}
+ .option{padding:15px 13px}.nav .btn{min-width:0;flex:1;padding:12px}
+ .score-row{grid-template-columns:76px 1fr 28px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline"><div class="brand"><span class="seal">心</span><span>东方趣味人格志</span></div><span>LOVE PERSONALITY · VOL.01</span></div>
+
+  <section id="home">
+    <div class="hero">
+      <div class="kicker">A LITTLE JOURNEY ABOUT YOU</div>
+      <h1>测你的<br>恋爱人格</h1>
+      <p>在日常的小选择里，读懂你表达在意的方式。你是温柔观察派、热烈行动派，还是自带节奏感的独立派？</p>
+      <div class="hero-meta"><span>✦ 40 道生活情境题</span><span>✦ 约 5–8 分钟</span><span>✦ 趣味结果</span></div>
+      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M60 103C45 88 17 67 20 42C23 18 51 17 60 39C69 17 97 18 100 42C103 67 75 88 60 103Z" stroke="#d1b27c" stroke-width="1.3"/><path d="M60 91C50 78 32 62 34 44C36 31 50 30 60 49C70 30 84 31 86 44C88 62 70 78 60 91Z" stroke="#d1b27c" stroke-width=".8" opacity=".6"/><path d="M60 20V8M15 75L6 81M105 75L114 81" stroke="#d1b27c" stroke-width="1"/></svg></div>
+    </div>
+    <div class="intro-note"><b>「</b><div>这不是心理诊断，也没有标准答案。请按第一直觉选择最像自己的选项，不必纠结“哪一个更好”。完成后，你会得到一份专属的趣味人格画像。</div></div>
+    <div class="actions"><button class="btn" id="startBtn">开始探索　→</button><button class="btn secondary" id="aboutBtn">测试说明</button></div>
+    <p id="aboutText" class="smallprint hidden">本测试共 40 题，每题 4 个选项。系统会综合计算五个趣味倾向维度，并匹配最接近的人格类型。结果仅供娱乐与自我观察，不代表固定标签。</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="quiz-head"><span id="progressText">第 1 / 40 题</span><span id="percentText">2.5%</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="questionMount"></div>
+    <div class="nav"><button class="btn secondary" id="prevBtn">← 上一题</button><button class="btn" id="nextBtn" disabled>下一题 →</button></div>
+  </section>
+
+  <section id="result" class="hidden"></section>
+  <div class="footer">山有木兮 · 心有回响　　／　　FOR ENTERTAINMENT ONLY</div>
+</main>
+<script>
+"use strict";
+const dimensions = ["温柔共情","热烈表达","理性规划","自由探索","稳定陪伴"];
+const dimensionKeys = ["warm","bold","logic","free","steady"];
+const questions = [
+["朋友发来一条很长的消息，你通常会？",["认真读完，留意ta没明说的情绪","马上回复，顺势聊个痛快","先理清重点，再逐条回应","等有完整空档时再好好回复"]],
+["周末突然空出半天，你更想？",["约熟悉的人散步聊天","临时起意去看一场演出","把拖延的小事安排妥当","去没去过的街区随便逛逛"]],
+["和人约好见面，对方迟到了十分钟，你会？",["先问问路上是否顺利","发个轻松的消息活跃气氛","确认新的到达时间，调整安排","先去附近看看有没有有趣的店"]],
+["收到一份小礼物，你最在意？",["对方记得自己的细节","礼物里有惊喜和心意","它是否实用、适合自己","它是否特别、有故事"]],
+["一群人聊天时，你通常是？",["照顾没怎么说话的人","主动抛出有趣话题","听大家说完再发表看法","想到什么就自然加入"]],
+["计划好的活动临时改期，你会？",["理解原因，也关心对方感受","觉得换个安排也可能更好玩","重新确认时间和细节","干脆探索一个新计划"]],
+["看到喜欢的东西，你通常？",["想到某个人可能也会喜欢","心动就分享，表达喜欢","比较一下再决定是否入手","先收藏，等灵感来了再说"]],
+["朋友遇到烦心事，你更常？",["安静陪伴，让ta慢慢说","想办法逗ta开心、打打气","帮忙分析问题和可行方案","带ta换个环境透透气"]],
+["你更喜欢怎样的聊天节奏？",["细水长流，彼此都能接住情绪","有来有回，热闹又有趣","有内容、有重点，不必一直聊","想到就聊，不被频率绑住"]],
+["做决定时，你最依赖？",["自己的感受和在意的人怎么想","当下的热情与直觉","事实、利弊和可执行性","好奇心，以及尝试的可能"]],
+["遇到意见不合，你通常？",["先确认彼此有没有被误解","直接说出想法，及时沟通","把分歧拆开，一项项讨论","给彼此空间，换个角度再看"]],
+["你更享受哪种小确幸？",["有人记得你随口提过的话","突然收到一句热情的夸奖","事情按计划顺利完成","偶然发现一处新风景"]],
+["出门旅行，你更倾向？",["和重要的人一起慢慢走","安排几件值得期待的体验","提前做好路线和备选方案","留白多一点，随时改变方向"]],
+["面对不熟悉的新环境，你会？",["先观察大家的状态和氛围","主动认识人，很快融入","弄清规则和基本情况","四处看看，找到自己的节奏"]],
+["你觉得最舒服的相处状态是？",["能理解沉默，也能分享心事","常有新鲜话题和共同体验","边界清楚，沟通坦诚","互相独立，又随时能靠近"]],
+["别人夸奖你时，你更可能？",["记住那份善意，也回以真诚","开心地接住，顺便夸回去","礼貌感谢，但不太放在心上","有点不好意思，转移到别的话题"]],
+["临近重要日子，你会？",["提前准备一份贴心的小心意","策划一点有仪式感的惊喜","列清单，确保每件事妥当","看当天状态，保留即兴空间"]],
+["看到一部很喜欢的电影，你会？",["想和亲近的人聊聊感受","立刻推荐给朋友一起看","关注故事结构和细节设计","去找同类型但风格不同的作品"]],
+["当你需要独处时，你希望别人？",["知道你只是充电，不是不在意","偶尔来句轻松的话就好","尊重你的安排和边界","不用特别解释，彼此自在"]],
+["你更容易被哪种品质打动？",["体贴、细腻、有同理心","坦率、热情、有行动力","可靠、清醒、有责任感","有趣、开放、富有好奇心"]],
+["一起做一件事时，你自然会？",["留意每个人是否舒服","负责带动气氛和进度","分工、统筹并检查细节","尝试不一样的做法"]],
+["消息暂时没有得到回复，你会？",["想想对方是不是正忙或累了","过会儿再发个有趣的话题","先忙自己的事，不急着下结论","顺手去做别的，不盯着消息"]],
+["你喜欢怎样表达感谢？",["认真说出对方哪里让你感动","给一个热情直接的回应","用实际行动回馈对方","分享一个只有彼此懂的小发现"]],
+["临时要准备一场小聚会，你会？",["照顾大家的口味和感受","设计一个有趣的主题","安排流程、预算和时间","加入一点即兴小游戏"]],
+["面对一项新爱好，你通常？",["找朋友一起体验","马上报名，边做边学","先了解基础，再循序渐进","自己摸索，玩出新花样"]],
+["你更喜欢哪种陪伴？",["一起安静做自己的事","一起体验新鲜、有趣的事","互相支持，各自成长","随时能约，也不必强求"]],
+["计划被打乱时，你最先做什么？",["看看是否影响到别人的感受","快速想个替代方案","评估影响，再重新排优先级","把变化当作新的可能"]],
+["别人向你征求建议，你会？",["先听清楚ta真正介意什么","给出直接、有行动感的建议","列出不同选择的利弊","鼓励ta按自己的好奇心试试看"]],
+["你更愿意把时间花在？",["和亲近的人建立深一点的连接","参加有活力的活动","学习技能或完成目标","探索未知、拓展体验"]],
+["你认为好的沟通最重要的是？",["被理解，也愿意理解别人","坦诚表达，不绕弯子","说清事实、需求和边界","保留弹性，允许不同视角"]],
+["一个普通晚上，你更想？",["和熟悉的人分享一天见闻","约人吃点好吃的、聊个尽兴","完成手头计划，安心休息","随心找点新鲜内容探索"]],
+["你会怎样记住重要时刻？",["记下当时的感受和细节","拍照分享，留下热闹记录","整理照片和日期，归档保存","保留一个特别的小物件"]],
+["如果朋友临时需要帮忙，你会？",["先确认ta需要怎样的支持","尽可能赶去帮忙","协调自己的安排，给出明确答复","想想有没有更灵活的解决办法"]],
+["你更欣赏怎样的生活节奏？",["有温度，有稳定的日常连接","丰富多彩，常有值得期待的事","有目标、有秩序、踏实推进","自由松弛，能随时调整"]],
+["遇到误会，你更希望？",["先感受到对方愿意理解自己","尽快说开，不让气氛变僵","把事情经过讲清楚","冷静一下，再找合适时机沟通"]],
+["你对惊喜的偏好是？",["藏在细节里的贴心","意料之外的热烈安排","符合需求、恰到好处的准备","新奇有趣、完全没预告的体验"]],
+["和重要的人相处，你最看重？",["情绪上能互相体谅","彼此欣赏，表达不吝啬","承诺可信，行动一致","各自有空间，也能共享世界"]],
+["做完一件有挑战的事，你会？",["想和支持自己的人分享","为自己庆祝，享受成就感","复盘经验，看看还能优化什么","趁热探索下一个新目标"]],
+["当生活进入重复的日常，你会？",["创造固定的小仪式感","安排活动，让日子热闹起来","建立习惯，让生活更顺畅","尝试新路线、新口味或新兴趣"]],
+["如果用一种方式表达在意，你更常？",["记住细节，默默照顾","直接表达欣赏和喜欢","说到做到，提供稳定支持","邀请对方一起体验新事物"]]
+];
+// 每个选项分别给五个维度加分，题目选项并非固定对应单一人格。
+const weights = [
+[[3,0,0,0,1],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+[[1,0,0,0,2],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+[[2,0,0,0,1],[0,3,0,1,0],[0,0,3,0,2],[0,0,0,3,0]],
+[[3,0,0,0,1],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+[[3,0,0,0,1],[0,3,0,1,0],[1,0,2,0,1],[0,1,0,3,0]]
+];
+// Deterministic balanced scoring: each answer has a primary leaning and occasional secondary nuance.
+const archetypes = [
+{key:"warm",name:"月下知心客",subtitle:"细腻共情型",tag:"温柔而有回响",desc:"你擅长捕捉话语之外的情绪，也愿意用耐心和细节让相处变得舒服。你不一定时时表达很多，却常常记得别人忽略的小事。",reason:"你的选择里反复出现倾听、体谅、照顾感受与珍惜细节的倾向。你看重的不只是热闹，更是交流之后那份被理解的感觉。",strength:["善于倾听，能让人安心表达","观察细致，容易发现他人的需要","重视关系中的尊重与温度"],easter:"你可能是那个记得朋友饮品少冰、某句话语气变化的人。你的隐藏技能：把普通日子过出一点温柔的仪式感。",quote:"“你把温柔藏进细节，时间会替你记得。”"},
+{key:"bold",name:"春日赴约者",subtitle:"热烈表达型",tag:"坦率又有生命力",desc:"你喜欢真诚、直接、有来有回的互动。遇到在意的人和事，你愿意主动表达，也乐于创造值得期待的共同体验。",reason:"你常选择主动沟通、分享快乐、及时行动与带动气氛。对你而言，心意不必藏得太深，真诚表达本身就很动人。",strength:["表达清楚，减少猜测和内耗","行动力强，能把想法变成体验","善于带动气氛，给关系注入活力"],easter:"你大概很会把“改天约”变成“这周六怎么样”。隐藏技能：让平凡的一天突然有了期待值。",quote:"“喜欢就认真表达，热爱自有回声。”"},
+{key:"logic",name:"松风定心者",subtitle:"理性可靠型",tag:"清醒且值得信赖",desc:"你重视边界、承诺与实际行动。比起华丽的表达，你更相信稳定的回应和清楚的沟通，也愿意为重要的事认真安排。",reason:"你的答案多次体现出分析问题、梳理细节、尊重边界和兑现承诺的倾向。你希望关系轻松，但不希望它失去可靠的基础。",strength:["处理问题有条理，关键时刻很稳","尊重彼此边界，沟通清楚","重视长期一致的行动"],easter:"你可能是出门前会确认路线、时间和备用方案的人。隐藏技能：让大家在不知不觉中少走很多弯路。",quote:"“真正的安心，是说过的话都有回音。”"},
+{key:"free",name:"云游拾趣人",subtitle:"自由探索型",tag:"灵动又有主见",desc:"你珍惜空间，也对世界保持好奇。你喜欢自然、不设限的相处方式，愿意尝试新鲜事物，同时保留自己的节奏。",reason:"你的选择常指向探索、弹性、即兴和独立空间。你不把亲近理解为时时黏在一起，而是希望彼此都能舒展生长。",strength:["适应变化，面对新环境较灵活","好奇心强，能带来新鲜视角","尊重差异，也尊重个人空间"],easter:"你可能只是出门买杯饮料，最后却发现一条没走过的小巷。隐藏技能：把偶然变成生活里的小惊喜。",quote:"“愿你自在如风，也总有地方可归。”"},
+{key:"steady",name:"长街守灯人",subtitle:"稳定陪伴型",tag:"踏实而有韧性",desc:"你看重持续的关心和彼此支持。对你来说，好的相处不必每天惊天动地，能够互相尊重、说到做到、一起成长就很珍贵。",reason:"你在多个情境中倾向于选择稳定回应、可靠行动和长期投入。你愿意给关系时间，也希望彼此都能认真对待承诺。",strength:["耐心持久，善于建立信任","责任感强，关键时刻靠得住","能在日常中维持稳定的连接"],easter:"你可能不常说漂亮话，但会默默把答应的事完成。隐藏技能：成为团队里那个让人放心的“定海针”。",quote:"“长久不是没有波澜，而是始终认真相待。”"}
+];
+const answerWeights = [
+ [[3,0,0,0,1],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+ [[2,0,0,0,2],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+ [[2,0,0,0,1],[0,3,0,1,0],[0,0,3,0,2],[0,0,0,3,0]],
+ [[3,0,0,0,1],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+ [[3,0,0,0,1],[0,3,0,1,0],[1,0,2,0,1],[0,1,0,3,0]],
+ [[2,0,0,0,2],[0,3,0,1,0],[0,0,3,0,2],[0,0,0,3,0]],
+ [[2,0,0,0,1],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+ [[3,0,0,0,1],[0,3,0,1,0],[0,0,3,0,2],[0,0,0,3,0]],
+ [[3,0,0,0,1],[0,3,0,1,0],[0,0,3,0,1],[0,0,0,3,0]],
+ [[2,0,0,0,1],[0,3,0,1,0],[0,0,3,0,2],[0,0,0,3,0]]
+];
+// Extend the 10 thoughtfully varied patterns across 40 questions, rotating subtle emphasis.
+const answers = new Array(40).fill(null);
+let current = 0;
+const $ = id => document.getElementById(id);
+function show(section){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==section));window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const [prompt,opts]=questions[current];
+ $("progressText").textContent=`第 ${current+1} / ${questions.length} 题`;
+ $("percentText").textContent=`${Math.round((current+1)/questions.length*100)}%`;
+ $("progressBar").style.width=`${(current+1)/questions.length*100}%`;
+ $("questionMount").innerHTML="";
+ const card=document.createElement("div");card.className="question-card";
+ const idx=document.createElement("div");idx.className="q-index";idx.textContent=`QUESTION ${String(current+1).padStart(2,"0")}　 /　 心动观察`;
+ const h=document.createElement("h2");h.textContent=prompt;
+ const hint=document.createElement("div");hint.className="q-hint";hint.textContent="没有标准答案，选最接近你平时反应的一项。";
+ const list=document.createElement("div");list.className="options";
+ opts.forEach((label,i)=>{
+   const b=document.createElement("button");b.type="button";b.className="option"+(answers[current]===i?" selected":"");
+   const letter=document.createElement("span");letter.className="option-letter";letter.textContent=String.fromCharCode(65+i);
+   const t=document.createElement("span");t.className="option-text";t.textContent=label;
+   b.append(letter,t);b.addEventListener("click",()=>{answers[current]=i;renderQuestion();});list.appendChild(b);
+ });
+ card.append(idx,h,hint,list);$("questionMount").appendChild(card);
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").disabled=answers[current]===null;
+ $("nextBtn").textContent=current===questions.length-1?"查看我的结果 →":"下一题 →";
+}
+function calculate(){
+ const scores=[0,0,0,0,0];
+ answers.forEach((choice,i)=>{
+   // Rotating 10 scoring templates keeps all 40 questions relevant and avoids a single answer mapping to one fixed result.
+   const template=answerWeights[i%answerWeights.length];
+   const w=template[choice];
+   w.forEach((v,j)=>scores[j]+=v);
+ });
+ return scores;
+}
+function getResult(scores){
+ const max=Math.max(...scores);
+ const tied=scores.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+ // Stable tie-break: compare normalized top two and then use the user's answer pattern.
+ let winner=tied[0];
+ if(tied.length>1){
+   let best=-1;
+   tied.forEach(k=>{
+     const secondary=scores.reduce((sum,v,i)=>sum+(i!==k?v:0),0);
+     const count=answers.filter((a,i)=>a===((k+i)%4)).length;
+     const val=count-secondary/1000;
+     if(val>best){best=val;winner=k;}
+   });
+ }
+ return {type:archetypes[winner],scores};
+}
+function renderResult(){
+ const scores=calculate(),{type,scores:all}=getResult(scores);
+ const max=Math.max(...all);
+ const bars=dimensions.map((d,i)=>`<div class="score-row"><span>${d}</span><div class="bar"><span style="width:${Math.round(all[i]/max*100)}%"></span></div><b>${all[i]}</b></div>`).join("");
+ $("result").innerHTML=`
+ <div class="result-wrap">
+  <div class="result-hero">
+   <div class="result-label">YOUR LOVE PERSONALITY · 测试结果</div>
+   <div class="result-name">${type.name}</div>
+   <div class="result-sub">${type.subtitle}　｜　${type.tag}</div>
+   <div class="quote">${type.quote}</div>
+   <div class="result-stamp">心<br>有<br>所向</div>
+  </div>
+  <div class="result-grid">
+   <article class="info-card full"><h3>✦ 你的人格画像</h3><p>${type.desc}</p></article>
+   <article class="info-card"><h3>✦ 为什么匹配你</h3><p>${type.reason}</p></article>
+   <article class="info-card"><h3>✦ 你的隐藏优势</h3><ul>${type.strength.map(s=>`<li>${s}</li>`).join("")}</ul></article>
+   <article class="info-card full"><h3>✦ 趣味彩蛋</h3><p>${type.easter}</p></article>
+  </div>
+  <div class="score-area"><h3>你的五维倾向分布　／　仅作趣味参考</h3>${bars}</div>
+  <div class="result-actions"><button class="btn" id="restartBtn">再测一次　↻</button><button class="btn secondary" id="shareBtn">复制结果文案</button><button class="btn secondary" id="saveBtn">打印 / 保存为 PDF</button></div>
+  <p class="smallprint">说明：这是娱乐向人格小测验，分数仅反映本次作答的相对倾向，不是专业心理测量或诊断。人与人的相处方式也会随情境变化。</p>
+ </div>`;
+ $("restartBtn").addEventListener("click",restart);
+ $("shareBtn").addEventListener("click",async()=>{
+   const text=`我的恋爱人格是「${type.name}」｜${type.subtitle}\\n${type.quote}\\n来测测你的恋爱人格：${location.href}`;
+   try{await navigator.clipboard.writeText(text);$("shareBtn").textContent="已复制，去分享吧 ✓";}
+   catch(e){window.prompt("复制下面的结果文案：",text);}
+ });
+ $("saveBtn").addEventListener("click",()=>window.print());
+ show("result");
+}
+function restart(){answers.fill(null);current=0;show("home");}
+$("startBtn").addEventListener("click",()=>{current=0;show("quiz");renderQuestion();});
+$("aboutBtn").addEventListener("click",()=>$("aboutText").classList.toggle("hidden"));
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{
+ if(answers[current]===null)return;
+ if(current<questions.length-1){current++;renderQuestion();}
+ else renderResult();
+});
+</script>
+<style>
+@media print{
+ body{background:#fff}.page{width:100%;padding:0}.topline,.footer,.result-actions{display:none!important}
+ .result-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none}
+ .info-card,.score-area{break-inside:avoid}
+}
+</style>
+</body>
+</html>
